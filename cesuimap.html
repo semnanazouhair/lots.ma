@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.105/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.105/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+</head>
+<body style="margin: 0; padding: 0;">
+  <div id="cesiumContainer" style="width: 100%; height: 100vh;"></div>
+  <script>
+    // ضع مفتاح الـ Access Token الخاص بك من Cesium Ion هنا
+    Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJjM2M2MWQyOC1hMmE5LTQxYWEtYjMzNC1kZTEzNmU3MGZiY2IiLCJpZCI6MzkzMTQyLCJpYXQiOjE3NzE4MDM0NDh9.nn4pxvia23toM3z3wGdxypeomqUnUFjZRHKoc8HYZ0c';
+
+    // استلام الإحداثيات من الرابط (مثلاً: ?lat=24.7&lon=46.7)
+    const urlParams = new URLSearchParams(window.location.search);
+    const lat = parseFloat(urlParams.get('lat')) || 24.7136; // افتراضي: الرياض
+    const lon = parseFloat(urlParams.get('lon')) || 46.6753;
+
+    const viewer = new Cesium.Viewer('cesiumContainer', {
+      terrainProvider: Cesium.createWorldTerrain()
+    });
+
+    // الطيران إلى موقع الأرض الموجودة في Airtable
+    viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(lon, lat, 1000), // ارتفاع 1000 متر
+      orientation: {
+        pitch: Cesium.Math.toRadians(-35) // زاوية ميلان الرؤية
+      }
+    });
+  </script>
+</body>
+</html>
